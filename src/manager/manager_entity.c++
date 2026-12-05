@@ -1,5 +1,4 @@
 /*
-
 BoidsSimulator - A simple flocking simulation.
 Copyright (C) 2026  AstraDreamers
 
@@ -20,6 +19,9 @@ along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
 #include <SFML/Graphics/RenderWindow.hpp>
 #include <SFML/System/Vector2.hpp>
+#include <algorithm>
+#include <cmath>
+#include <cstdint>
 #include <random>
 #include <ranges>
 
@@ -35,18 +37,15 @@ namespace manager {
         window_size_float_.x = static_cast<float>(window_size_.x);
         window_size_float_.y = static_cast<float>(window_size_.y);
 
-        std::random_device random_device;
-        std::mt19937_64    random_engine{random_device()};
-
         std::uniform_real_distribution<float> random_x(0.F, static_cast<float>(window_size_.x));
         std::uniform_real_distribution<float> random_y(0.F, static_cast<float>(window_size_.y));
         std::uniform_real_distribution<float> random_v(-config::simulation::init_velocity_range,
                                                        config::simulation::init_velocity_range);
 
-        for (auto &&[pos, vec, acc]: std::views::zip(array_position_, array_velocity_, array_position_)) {
+        for (auto &&[pos, vec, acc]: std::views::zip(array_position_, array_velocity_, array_acceleration_)) {
             acc = {0.F, 0.F};
-            vec = {random_v(random_engine), random_v(random_engine)};
-            pos = {random_x(random_engine), random_y(random_engine)};
+            vec = {random_v(random_engine_), random_v(random_engine_)};
+            pos = {random_x(random_engine_), random_y(random_engine_)};
         }
 
         for (auto &indices: render_array_) {
@@ -57,28 +56,76 @@ namespace manager {
     manager_entity::~manager_entity() = default;
 
     auto manager_entity::update(const float time_dt) -> void {
-        update_acceleration(time_dt);
+        update_acceleration();
         update_position(time_dt);
     }
 
     auto manager_entity::render(sf::RenderWindow &window) -> void { window.draw(render_array_); }
 
-    auto manager_entity::update_acceleration(const float time_dt) -> void {
-        const float vision_range_square{simulation_parameters_->vision_range * simulation_parameters_->vision_range};
+    auto manager_entity::update_acceleration() -> void {
+        const float vision_rangee{simulation_parameters_->vision_range};
         const float gain_separation{simulation_parameters_->gain_separation};
         const float gain_alignment{simulation_parameters_->gain_alignment};
         const float gain_cohesion{simulation_parameters_->gain_cohesion};
+
+        for (auto &&[acc1, vel1, pos1]: std::views::zip(array_acceleration_, array_velocity_, array_position_)) {
+
+            uint32_t neighbor_count{0U};
+
+            sf::Vector2f average_velocity{0.F, 0.F};
+            sf::Vector2f average_position{0.F, 0.F};
+
+            for (auto &&[acc2, vel2, pos2]: std::views::zip(array_acceleration_, array_velocity_, array_position_)) {
+                const float distance{std::hypotf(pos1.x - pos2.x, pos1.y - pos2.y)};
+
+                if (distance <= config::simulation::min_length) {
+                    continue;
+                }
+
+                if (distance > vision_rangee) {
+                    continue;
+                }
+
+                neighbor_count++;
+
+                average_velocity += vel2;
+                average_position += pos2;
+            }
+
+            if (neighbor_count > 0U) {
+                const float neighbor_count_float{static_cast<float>(neighbor_count)};
+
+                average_velocity /= neighbor_count_float;
+                average_position /= neighbor_count_float;
+
+                average_velocity -= vel1;
+                average_position -= pos1;
+            }
+
+            acc1 = (gain_alignment * average_velocity) + (gain_cohesion * average_position);
+        }
     }
 
     auto manager_entity::update_position(const float time_dt) -> void {
         /// Update velocity
-        for (auto &&[acc, vec]: std::views::zip(array_acceleration_, array_velocity_)) {
-            vec += acc * time_dt;
+        for (auto &&[acc, vel]: std::views::zip(array_acceleration_, array_velocity_)) {
+            vel += acc * time_dt;
+        }
+
+        /// Clamp velocity
+        const float max_velocity{200.F};
+
+        for (auto &vel: array_velocity_) {
+            const float length{std::hypotf(vel.x, vel.y)};
+
+            if (length > max_velocity) {
+                vel *= max_velocity / length;
+            }
         }
 
         /// Update position
-        for (auto &&[vec, pos]: std::views::zip(array_velocity_, array_position_)) {
-            pos += vec * time_dt;
+        for (auto &&[vel, pos]: std::views::zip(array_velocity_, array_position_)) {
+            pos += vel * time_dt;
         }
 
         /// Wrap position

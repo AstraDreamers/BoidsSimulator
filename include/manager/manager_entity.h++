@@ -26,8 +26,7 @@ along with this program.  If not, see <https://www.gnu.org/licenses/>.
 #include <SFML/System/Vector2.hpp>
 #include <array>
 #include <cmath>
-#include <cstdint>
-#include <vector>
+#include <random>
 
 #include "../config/simulation.h++"
 #include "../core/simulation_parameters.h++"
@@ -57,7 +56,7 @@ namespace manager {
         auto render(sf::RenderWindow &window) -> void;
 
     private:
-        auto update_acceleration(float time_dt) -> void;
+        auto update_acceleration() -> void;
         auto update_position(float time_dt) -> void;
 
         [[nodiscard]] static auto wrap_position(sf::Vector2f position, sf::Vector2f max_bounds) noexcept
@@ -72,10 +71,13 @@ namespace manager {
 
         sf::VertexArray render_array_{sf::PrimitiveType::Points, config::simulation::init_object_count};
 
-        std::vector<std::vector<uint32_t>> spatial_map_;
 
         std::array<sf::Vector2f, config::simulation::init_object_count> array_position_{};
         std::array<sf::Vector2f, config::simulation::init_object_count> array_velocity_{};
         std::array<sf::Vector2f, config::simulation::init_object_count> array_acceleration_{};
+
+        std::random_device                    random_device_;
+        std::mt19937_64                       random_engine_{random_device_()};
+        std::uniform_real_distribution<float> random_inconsistency_{-100.F, 100.F};
     };
 } // namespace manager

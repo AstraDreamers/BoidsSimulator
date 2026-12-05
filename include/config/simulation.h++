@@ -29,9 +29,9 @@ namespace config::simulation {
     /// ***** Safety Parameters **************************
     /// **************************************************
 
-    /// @brief Minimum squared length between 2 objects to ensure safety.
+    /// @brief Minimum length between 2 objects to ensure safety.
     /// @note This value should NOT become equal to ZERO (0.F), or the program will crash due to division of 0.
-    constexpr inline float min_length_square{0.01F};
+    constexpr inline float min_length{0.1F};
 
     /// **************************************************
     /// ***** Main Parameters Initialization *************
