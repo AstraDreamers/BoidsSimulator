@@ -20,6 +20,7 @@ along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
 #pragma once
 
+#include <SFML/System/Vector2.hpp>
 #include <cstdint>
 
 namespace config::ui {
@@ -36,4 +37,15 @@ namespace config::ui {
 
     /// @brief Size of the value beyond the slider, in pixel.
     constexpr inline uint32_t size_text_slider_value{15U};
+
+    /// @brief Size of the FPS counter text, in pixel.
+    constexpr inline uint32_t size_text_fps{20U};
+
+    /// @brief Title position
+    constexpr inline sf::Vector2f position_text_title{20.F, 20.F};
+
+    constexpr inline float size_sliders{10.F};
+    constexpr inline float position_slider_main_y_scale{0.9F};
+
+    constexpr inline float size_space_between_slider_name_and_value{10.F};
 } // namespace config::ui

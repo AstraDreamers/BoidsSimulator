@@ -26,6 +26,8 @@ along with this program.  If not, see <https://www.gnu.org/licenses/>.
 #include <SFML/System/Vector2.hpp>
 #include <array>
 #include <cmath>
+#include <cstdint>
+#include <vector>
 
 #include "../config/simulation.h++"
 #include "../core/simulation_parameters.h++"
@@ -55,8 +57,10 @@ namespace manager {
         auto render(sf::RenderWindow &window) -> void;
 
     private:
-        [[nodiscard]] static auto wrap_position(const float position, const float max_bounds) noexcept -> float {
-            return position - (max_bounds * std::floor(position / max_bounds));
+        [[nodiscard]] static auto wrap_position(sf::Vector2f position, sf::Vector2f max_bounds) noexcept
+                -> sf::Vector2f {
+            return position - sf::Vector2f(max_bounds.x * std::floor(position.x / max_bounds.x),
+                                           max_bounds.y * std::floor(position.y / max_bounds.y));
         }
 
         sf::Vector2u                 window_size_{0U, 0U};
@@ -65,11 +69,10 @@ namespace manager {
 
         sf::VertexArray render_array_{sf::PrimitiveType::Points, config::simulation::init_object_count};
 
-        std::array<float, config::simulation::init_object_count> array_position_x_{};
-        std::array<float, config::simulation::init_object_count> array_position_y_{};
-        std::array<float, config::simulation::init_object_count> array_velocity_x_{};
-        std::array<float, config::simulation::init_object_count> array_velocity_y_{};
-        std::array<float, config::simulation::init_object_count> array_acceleration_x_{};
-        std::array<float, config::simulation::init_object_count> array_acceleration_y_{};
+        std::vector<std::vector<uint32_t>> spatial_map_;
+
+        std::array<sf::Vector2f, config::simulation::init_object_count> array_position_{};
+        std::array<sf::Vector2f, config::simulation::init_object_count> array_velocity_{};
+        std::array<sf::Vector2f, config::simulation::init_object_count> array_acceleration_{};
     };
 } // namespace manager

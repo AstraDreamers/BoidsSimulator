@@ -31,3 +31,6 @@ cmake-build-release/
 .DS_Store
 *.swp
 *.out
+
+# Compile Commands
+compile_commands.json

@@ -20,6 +20,6 @@ along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
 #pragma once
 
-inline constexpr auto program_version_major{1};
-inline constexpr auto program_version_minor{0};
+inline constexpr auto program_version_major{1ULL};
+inline constexpr auto program_version_minor{0ULL};
 inline constexpr auto program_version_specs{"Alpha"};

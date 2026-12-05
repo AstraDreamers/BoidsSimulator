@@ -43,17 +43,10 @@ namespace manager {
         std::uniform_real_distribution<float> random_v(-config::simulation::init_velocity_range,
                                                        config::simulation::init_velocity_range);
 
-        for (auto &&[pos_x, pos_y, vec_x, vec_y, acc_x, acc_y]:
-             std::views::zip(array_position_x_, array_position_y_, array_velocity_x_, array_velocity_y_,
-                             array_acceleration_x_, array_acceleration_y_)) {
-            acc_x = 0.F;
-            acc_y = 0.F;
-
-            vec_x = random_v(random_engine);
-            vec_y = random_v(random_engine);
-
-            pos_x = random_x(random_engine);
-            pos_y = random_y(random_engine);
+        for (auto &&[pos, vec, acc]: std::views::zip(array_position_, array_velocity_, array_position_)) {
+            acc = {0.F, 0.F};
+            vec = {random_v(random_engine), random_v(random_engine)};
+            pos = {random_x(random_engine), random_x(random_engine)};
         }
 
         for (auto &indices: render_array_) {
@@ -69,27 +62,30 @@ namespace manager {
         const float gain_alignment{simulation_parameters_->gain_alignment};
         const float gain_cohesion{simulation_parameters_->gain_cohesion};
 
-        /// ! The core code goes here
-        /// ? This current problem is so complex that I can't even stand of it anymore (with me only). so I think that
-        /// it's ? a good idea to pause the core development and clean up surrounding code.
 
-        for (auto &&[pos_x, pos_y, vec_x, vec_y, acc_x, acc_y, indices]:
-             std::views::zip(array_position_x_, array_position_y_, array_velocity_x_, array_velocity_y_,
-                             array_acceleration_x_, array_acceleration_y_, render_array_)) {
-            vec_x += acc_x * time_dt;
-            vec_y += acc_y * time_dt;
+        /// Update velocity
+        for (auto &&[acc, vec]: std::views::zip(array_acceleration_, array_velocity_)) {
+            vec += acc * time_dt;
+        }
 
-            pos_x += vec_x * time_dt;
-            pos_y += vec_y * time_dt;
+        /// Update position
+        for (auto &&[vec, pos]: std::views::zip(array_velocity_, array_position_)) {
+            pos += vec * time_dt;
+        }
 
-            pos_x = wrap_position(pos_x, window_size_float_.x);
-            pos_y = wrap_position(pos_y, window_size_float_.y);
+        /// Wrap position
+        for (auto &pos: array_position_) {
+            pos = wrap_position(pos, window_size_float_);
+        }
 
-            acc_x = 0.F;
-            acc_y = 0.F;
+        /// Reset acceleration
+        for (auto &acc: array_acceleration_) {
+            acc = {0.F, 0.F};
+        }
 
-            indices.position.x = pos_x;
-            indices.position.y = pos_y;
+        /// Copy the position into indicies
+        for (auto &&[indicies, pos]: std::views::zip(render_array_, array_position_)) {
+            indicies.position = pos;
         }
     }
 

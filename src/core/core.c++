@@ -24,6 +24,7 @@ along with this program.  If not, see <https://www.gnu.org/licenses/>.
 #include <SFML/Window/VideoMode.hpp>
 #include <SFML/Window/WindowEnums.hpp>
 #include <memory>
+#include <optional>
 
 #include "config/system.h++"
 #include "config/theme.h++"
@@ -64,7 +65,7 @@ namespace core {
     }
 
     auto core::handle_events() -> void {
-        while (const auto event{window_.pollEvent()}) {
+        while (const std::optional<sf::Event> event{window_.pollEvent()}) {
             if (event->is<sf::Event::Closed>()) {
                 window_.close();
             }
