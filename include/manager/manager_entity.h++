@@ -57,6 +57,9 @@ namespace manager {
         auto render(sf::RenderWindow &window) -> void;
 
     private:
+        auto update_acceleration(float time_dt) -> void;
+        auto update_position(float time_dt) -> void;
+
         [[nodiscard]] static auto wrap_position(sf::Vector2f position, sf::Vector2f max_bounds) noexcept
                 -> sf::Vector2f {
             return position - sf::Vector2f(max_bounds.x * std::floor(position.x / max_bounds.x),

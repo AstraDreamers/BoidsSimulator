@@ -46,7 +46,7 @@ namespace manager {
         for (auto &&[pos, vec, acc]: std::views::zip(array_position_, array_velocity_, array_position_)) {
             acc = {0.F, 0.F};
             vec = {random_v(random_engine), random_v(random_engine)};
-            pos = {random_x(random_engine), random_x(random_engine)};
+            pos = {random_x(random_engine), random_y(random_engine)};
         }
 
         for (auto &indices: render_array_) {
@@ -57,12 +57,20 @@ namespace manager {
     manager_entity::~manager_entity() = default;
 
     auto manager_entity::update(const float time_dt) -> void {
+        update_acceleration(time_dt);
+        update_position(time_dt);
+    }
+
+    auto manager_entity::render(sf::RenderWindow &window) -> void { window.draw(render_array_); }
+
+    auto manager_entity::update_acceleration(const float time_dt) -> void {
         const float vision_range_square{simulation_parameters_->vision_range * simulation_parameters_->vision_range};
         const float gain_separation{simulation_parameters_->gain_separation};
         const float gain_alignment{simulation_parameters_->gain_alignment};
         const float gain_cohesion{simulation_parameters_->gain_cohesion};
+    }
 
-
+    auto manager_entity::update_position(const float time_dt) -> void {
         /// Update velocity
         for (auto &&[acc, vec]: std::views::zip(array_acceleration_, array_velocity_)) {
             vec += acc * time_dt;
@@ -88,6 +96,4 @@ namespace manager {
             indicies.position = pos;
         }
     }
-
-    auto manager_entity::render(sf::RenderWindow &window) -> void { window.draw(render_array_); }
 } // namespace manager
