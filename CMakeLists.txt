@@ -31,8 +31,8 @@ set(CMAKE_CXX_EXTENSIONS OFF)
 # Static & Dynamic Linking Configure
 # ----------------------------------
 
-set(BUILD_SHARED_LIBS		ON	CACHE BOOL "" FORCE)
-set(SFML_STATIC_LIBRARIES	OFF	CACHE BOOL "" FORCE)
+set(BUILD_SHARED_LIBS		OFF	CACHE BOOL "" FORCE)
+set(SFML_STATIC_LIBRARIES	ON	CACHE BOOL "" FORCE)
 
 
 # --------------------
