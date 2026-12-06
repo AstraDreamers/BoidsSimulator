@@ -39,7 +39,7 @@ namespace core {
         ~core();
 
         core(const core &)                         = delete;
-        auto operator=(const core &) -> core &     = delete;
+        auto operator=(const core &) -> core     & = delete;
         core(core &&) noexcept                     = default;
         auto operator=(core &&) noexcept -> core & = delete;
 

@@ -44,7 +44,7 @@ namespace manager {
         ~manager_ui();
 
         manager_ui(const manager_ui &)                         = delete;
-        auto operator=(const manager_ui &) -> manager_ui &     = delete;
+        auto operator=(const manager_ui &) -> manager_ui     & = delete;
         manager_ui(manager_ui &&) noexcept                     = default;
         auto operator=(manager_ui &&) noexcept -> manager_ui & = delete;
 
