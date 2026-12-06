@@ -154,6 +154,29 @@ On Linux, SFML is built dynamically. You must install the system-level developme
 
 ---
 
+## CLI arguments for more information
+
+- Type `version` to show build version. Example usage:
+
+```bash
+./BoidsSimulator version
+```
+
+- Type `about` to show information about the application. Example usage:
+
+```bash
+./BoidsSimulator about
+```
+
+- Type `about copyright` and `about warranty` to show copyright and warranty information of the application. Example usage:
+
+```bash
+./BoidsSimulator about copyright
+./BoidsSimulator about warranty
+```
+
+---
+
 ## Contributors
 
 **Many thanks for the contributors!**
