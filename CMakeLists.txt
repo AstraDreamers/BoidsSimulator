@@ -147,4 +147,5 @@ target_link_libraries(${PROJECT_NAME} PRIVATE
 	SFML::Window
 	SFML::System
 	assets::rc
+	$<$<BOOL:${MINGW}>:stdc++exp>
 )
