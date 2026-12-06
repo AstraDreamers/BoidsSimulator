@@ -38,6 +38,7 @@
     "SFML",
     "softprops",
     "sqrtf",
+    "stdc",
     "tlog",
     "ucrt",
     "Wextra"
