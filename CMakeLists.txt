@@ -24,6 +24,7 @@ project(BoidsSimulator LANGUAGES CXX VERSION 1.0)
 
 set(CMAKE_CXX_STANDARD 26)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
+set(CMAKE_CXX_EXTENSIONS OFF)
 
 
 # ----------------------------------
@@ -127,7 +128,6 @@ else()
 	)
 
 	target_link_options(${PROJECT_NAME} PRIVATE
-		$<$<CONFIG:Release>:-mwindows>
 		-static-libgcc
 		-static-libstdc++
 		-m64
@@ -136,6 +136,7 @@ else()
 	if(WIN32)
 		target_link_options(${PROJECT_NAME} PRIVATE
 			-static
+			$<$<CONFIG:Release>:-mwindows>
 		)
 	endif()
 endif()

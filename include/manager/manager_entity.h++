@@ -20,9 +20,8 @@ along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
 #pragma once
 
-#include <SFML/Graphics/PrimitiveType.hpp>
+#include <SFML/Graphics/CircleShape.hpp>
 #include <SFML/Graphics/RenderWindow.hpp>
-#include <SFML/Graphics/VertexArray.hpp>
 #include <SFML/System/Vector2.hpp>
 #include <array>
 #include <cmath>
@@ -69,8 +68,7 @@ namespace manager {
         sf::Vector2f                 window_size_float_{0.F, 0.F};
         core::simulation_parameters *simulation_parameters_{nullptr};
 
-        sf::VertexArray render_array_{sf::PrimitiveType::Points, config::simulation::init_object_count};
-
+        sf::CircleShape circle_shape_;
 
         std::array<sf::Vector2f, config::simulation::init_object_count> array_position_{};
         std::array<sf::Vector2f, config::simulation::init_object_count> array_velocity_{};

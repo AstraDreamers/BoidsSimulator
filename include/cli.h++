@@ -101,15 +101,19 @@ along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
                 } else {
                 }
-
-                std::print("\n\033[1mBoidsSimulator  Copyright (C) 2026  AstraDreamers\033[0m\n"
-                           "This program comes with \033[1;31mABSOLUTELY NO WARRANTY\033[0m;\n"
-                           "for details type \033[1m'./BoidsSimulator about warranty'\033[0m.\n"
-                           "This is free software, and you are welcome to redistribute it\n"
-                           "under certain conditions; type \033[1m'./BoidsSimulator about copyright'\033[0m\n"
-                           "for details.\n\n");
             }
+
+            std::print("\n\033[1mBoidsSimulator  Copyright (C) 2026  AstraDreamers\033[0m\n"
+                       "This program comes with \033[1;31mABSOLUTELY NO WARRANTY\033[0m;\n"
+                       "for details type \033[1m'./BoidsSimulator about warranty'\033[0m.\n"
+                       "This is free software, and you are welcome to redistribute it\n"
+                       "under certain conditions; type \033[1m'./BoidsSimulator about copyright'\033[0m\n"
+                       "for details.\n\n");
         } else {
+            std::print("\nError: `{}` isn't a valid argument. Try `version`, `about`, `about copyright` or `about "
+                       "warranty` for more information.\n\n",
+                       subcommand);
+            return_value = true;
         }
     }
 
