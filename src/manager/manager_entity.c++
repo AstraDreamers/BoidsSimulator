@@ -20,10 +20,12 @@ along with this program.  If not, see <https://www.gnu.org/licenses/>.
 #include <SFML/Graphics/RenderWindow.hpp>
 #include <SFML/System/Vector2.hpp>
 #include <cmath>
+#include <cstddef>
 #include <cstdint>
 #include <random>
 #include <ranges>
 
+#include "SFML/System/Angle.hpp"
 #include "config/simulation.h++"
 #include "config/theme.h++"
 #include "core/simulation_parameters.h++"
@@ -47,9 +49,13 @@ namespace manager {
             pos = {random_x(random_engine_), random_y(random_engine_)};
         }
 
-        for (auto &indices: render_array_) {
-            indices.color = config::theme::boids;
-        }
+        const float       radius{5.F};
+        const std::size_t point{5U};
+
+        circle_shape_.setRadius(radius);
+        circle_shape_.setOrigin({radius, radius});
+        circle_shape_.setFillColor(config::theme::boids);
+        circle_shape_.setPointCount(point);
     }
 
     manager_entity::~manager_entity() = default;
@@ -57,9 +63,18 @@ namespace manager {
     auto manager_entity::update(const float time_dt) -> void {
         update_acceleration();
         update_position(time_dt);
+
+        const float rotate{200.F};
+
+        circle_shape_.rotate(sf::degrees(rotate * time_dt));
     }
 
-    auto manager_entity::render(sf::RenderWindow &window) -> void { window.draw(render_array_); }
+    auto manager_entity::render(sf::RenderWindow &window) -> void {
+        for (const auto &pos: array_position_) {
+            circle_shape_.setPosition(pos);
+            window.draw(circle_shape_);
+        }
+    }
 
     auto manager_entity::update_acceleration() -> void {
         const float vision_range{simulation_parameters_->vision_range};
@@ -162,11 +177,6 @@ namespace manager {
         /// Reset acceleration
         for (auto &acc: array_acceleration_) {
             acc = {0.F, 0.F};
-        }
-
-        /// Copy the position into indicies
-        for (auto &&[indicies, pos]: std::views::zip(render_array_, array_position_)) {
-            indicies.position = pos;
         }
     }
 } // namespace manager
