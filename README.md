@@ -22,9 +22,9 @@
 
 ## Preview
 
-The following video illustrates the application's UI interface (at the newest version):
+The following GIF illustrates the application's UI interface (at the newest version):
 
-[Click here to see the **preview video**](doc/assets/preview.mp4)
+![Preview GIF](doc/assets/preview.gif)
 
 Preview screenshot of the application's UI interface:
 
