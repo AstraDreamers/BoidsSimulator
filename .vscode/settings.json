@@ -16,6 +16,7 @@
     "libfreetype",
     "libgcc",
     "libgl",
+    "libharfbuzz",
     "libmbedtls",
     "libogg",
     "libstdc",
@@ -38,6 +39,7 @@
     "softprops",
     "sqrtf",
     "tlog",
+    "ucrt",
     "Wextra"
   ]
 }
