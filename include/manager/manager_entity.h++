@@ -20,46 +20,64 @@ along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
 #pragma once
 
-#include "../config/simulation_config.h++"
+#include <SFML/Graphics/PrimitiveType.hpp>
+#include <SFML/Graphics/RenderWindow.hpp>
+#include <SFML/Graphics/VertexArray.hpp>
+#include <SFML/System/Vector2.hpp>
+#include <array>
+#include <cmath>
+#include <random>
+
+#include "../config/simulation.h++"
 #include "../core/simulation_parameters.h++"
 
-/// @brief Managing the entities in the simulation.
-class manager_entity {
-  public:
-    /// @brief Construct a new manager_entity object.
-    /// @param window_size The size of the window.
-    /// @param boids_packet The variable packets for boids.
-    manager_entity(sf::Vector2u window_size, simulation_parameters &simulation_parameters);
-    ~manager_entity();
+namespace manager {
 
-    manager_entity(const manager_entity &)                         = delete;
-    auto operator=(const manager_entity &) -> manager_entity &     = delete;
-    manager_entity(manager_entity &&) noexcept                     = delete;
-    auto operator=(manager_entity &&) noexcept -> manager_entity & = delete;
+    /// @brief Managing the entities in the simulation.
+    class manager_entity {
+    public:
+        /// @brief Construct a new manager_entity object.
+        /// @param window_size The size of the window.
+        /// @param simulation_parameters The simulation parameters.
+        manager_entity(sf::Vector2u window_size, core::simulation_parameters &simulation_parameters);
+        ~manager_entity();
 
-    /// @brief Update the simulation.
-    /// @param time_dt The delta time since the last update.
-    auto update(float time_dt) -> void;
+        manager_entity(const manager_entity &)                         = delete;
+        auto operator=(const manager_entity &) -> manager_entity &     = delete;
+        manager_entity(manager_entity &&) noexcept                     = delete;
+        auto operator=(manager_entity &&) noexcept -> manager_entity & = delete;
 
-    /// @brief Render the simulation.
-    /// @param window The window to render to.
-    auto render(sf::RenderWindow &window) -> void;
+        /// @brief Update the simulation.
+        /// @param time_dt The delta time since the last update.
+        auto update(float time_dt) -> void;
 
-  private:
-    [[nodiscard]] static auto wrap_position(const float position, const float max_bounds) noexcept -> float {
-        return position - (max_bounds * std::floor(position / max_bounds));
-    }
+        /// @brief Render the simulation.
+        /// @param window The window to render to.
+        auto render(sf::RenderWindow &window) -> void;
 
-    sf::Vector2u           window_size_{0U, 0U};
-    sf::Vector2f           window_size_float_{0.F, 0.F};
-    simulation_parameters *simulation_parameters_{nullptr};
+    private:
+        auto update_acceleration() -> void;
+        auto update_position(float time_dt) -> void;
 
-    sf::VertexArray render_array_{sf::PrimitiveType::Points, simulation_config::init_object_count};
+        [[nodiscard]] static auto wrap_position(sf::Vector2f position, sf::Vector2f max_bounds) noexcept
+                -> sf::Vector2f {
+            return position - sf::Vector2f(max_bounds.x * std::floor(position.x / max_bounds.x),
+                                           max_bounds.y * std::floor(position.y / max_bounds.y));
+        }
 
-    std::array<float, simulation_config::init_object_count> array_position_x_{};
-    std::array<float, simulation_config::init_object_count> array_position_y_{};
-    std::array<float, simulation_config::init_object_count> array_velocity_x_{};
-    std::array<float, simulation_config::init_object_count> array_velocity_y_{};
-    std::array<float, simulation_config::init_object_count> array_acceleration_x_{};
-    std::array<float, simulation_config::init_object_count> array_acceleration_y_{};
-};
+        sf::Vector2u                 window_size_{0U, 0U};
+        sf::Vector2f                 window_size_float_{0.F, 0.F};
+        core::simulation_parameters *simulation_parameters_{nullptr};
+
+        sf::VertexArray render_array_{sf::PrimitiveType::Points, config::simulation::init_object_count};
+
+
+        std::array<sf::Vector2f, config::simulation::init_object_count> array_position_{};
+        std::array<sf::Vector2f, config::simulation::init_object_count> array_velocity_{};
+        std::array<sf::Vector2f, config::simulation::init_object_count> array_acceleration_{};
+
+        std::random_device                    random_device_;
+        std::mt19937_64                       random_engine_{random_device_()};
+        std::uniform_real_distribution<float> random_inconsistency_{-100.F, 100.F};
+    };
+} // namespace manager

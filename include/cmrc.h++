@@ -18,12 +18,9 @@ along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
 */
 
-namespace assets {
-    namespace font {
-        alignas(std::max_align_t) inline constexpr uint8_t google_sans_raw[] = {
-#embed "fonts/google_sans.ttf"
-        };
+#pragma once
 
-        inline constexpr std::span<const uint8_t> google_sans(google_sans_raw);
-    } // namespace font
-} // namespace assets
+/// CMakeRC Header (assets access)
+#include <cmrc/cmrc.hpp>
+
+CMRC_DECLARE(assets);

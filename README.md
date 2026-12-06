@@ -1,16 +1,26 @@
+# Boids Simulator
+
+<div id="badges" align="center">
+
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="banner/boids_simulator_dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="banner/boids_simulator_light.svg">
-  <img alt="BoidsSimulator Logo" src="path/to/default-logo.png">
+  <img alt="BoidsSimulator Logo" src="default.png">
 </picture>
 
-# Boids Simulator
+<h3>A simple flocking simulation.</h3>
 
-[![C++26](https://img.shields.io/badge/C%2B%2B-26-aaaaff)](https://cppreference.com/cpp/26)
-[![SFML](https://img.shields.io/badge/SFML-3.1.0-aaffaa)](https://github.com/SFML/SFML/releases/tag/3.1.0)
-[![License](https://img.shields.io/badge/License-GPLv3-ffaaff)](LICENSE)
+[![C++26](doc/assets/badge_cpp.svg)](https://cppreference.com/cpp/26)
+[![SFML](doc/assets/badge_sfml.svg)](https://github.com/SFML/SFML/releases/tag/3.1.0)
+[![License](doc/assets/badge_license.svg)](LICENSE)
 
-A simple flocking simulation that implements spatial partitioning in order to achieve better performance.
+(⁠◕⁠ᴗ⁠◕⁠✿⁠)
+
+</div>
+
+---
+
+## About This Simulation
 
 The simulation implements **Craig Reynolds' Steering Behaviors**:
 
@@ -18,11 +28,13 @@ The simulation implements **Craig Reynolds' Steering Behaviors**:
 - **Alignment:** Entities match their velocity vectors with the local average to achieve directional flocking consensus.
 - **Cohesion:** Entities steer toward the neighborhood's centroid (center of mass) to maintain group density.
 
-| Separation                     | Alignment                     | Cohesion                     |
-| ------------------------------ | ----------------------------- | ---------------------------- |
-| <img src="doc/separation.gif"> | <img src="doc/alignment.gif"> | <img src="doc/cohesion.gif"> |
+| Separation                                         | Alignment                                         | Cohesion                                         |
+| -------------------------------------------------- | ------------------------------------------------- | ------------------------------------------------ |
+| <img src="doc/assets/illustration_separation.gif"> | <img src="doc/assets/illustration_alignment.gif"> | <img src="doc/assets/illustration_cohesion.gif"> |
 
 _(Image source: [Boids - Wikipedia](https://en.wikipedia.org/wiki/Boids))_
+
+---
 
 ## Technical Architecture
 
@@ -40,7 +52,10 @@ Ensure you have a modern C++ compiler supporting C++26 (`clang++ >= 18` or `g++ 
 
 - **[SFML 3.1.0](https://github.com/SFML/SFML/releases/tag/3.1.0)** — Multimedia & Rendering Layer
 
-> **Note:** All dependencies are managed via CMake's `FetchContent`. They will be automatically cloned and linked during the configuration phase — no manual dependency installation required. **(Except Linux users, they must install SFML's dependencies through system's package manager)**
+> [!NOTE]
+> All dependencies are managed via CMake's `FetchContent`. They will be automatically cloned and linked during the configuration phase — no manual dependency installation required. **(Except Linux users, they must install SFML's dependencies through system's package manager)**
+
+---
 
 ## Build instruction
 
@@ -125,13 +140,15 @@ On Linux, SFML is built dynamically. You must install the system-level developme
    build/BoidsSimulator
    ```
 
+---
+
 ## Contributors
 
 **Many thanks for the contributors!**
 
-<a href="https://github.com/AstraDreamers/BoidsSimulator/graphs/contributors">
-  <img src="https://contrib.rocks/image?repo=AstraDreamers/BoidsSimulator" />
-</a>
+[![Contributors](https://contrib.rocks/image?repo=AstraDreamers/BoidsSimulator)](https://github.com/AstraDreamers/BoidsSimulator/graphs/contributors)
+
+---
 
 ## References & Citations
 
