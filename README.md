@@ -40,6 +40,11 @@ The simulation implements **Craig Reynolds' Steering Behaviors**:
 - **Alignment:** Entities match their velocity vectors with the local average to achieve directional flocking consensus.
 - **Cohesion:** Entities steer toward the neighborhood's centroid (center of mass) to maintain group density.
 
+> [!NOTE]
+> Currently, users can modify only the following parameters through the UI sliders: **separation gain**, **alignment gain**, **cohesion gain**, and **vision range**.
+>
+> There are more hardcoded configurations available at the [**configuration folder**](include/config), which contains 4 seperate files that hold configurations for **simulation**, **system**, **theme** and **ui** respectively. If you want to modify them, just edit directly to the configuration header files and rebuild the program. The release build contains default configuration.
+
 | Separation                                         | Alignment                                         | Cohesion                                         |
 | -------------------------------------------------- | ------------------------------------------------- | ------------------------------------------------ |
 | <img src="doc/assets/illustration_separation.gif"> | <img src="doc/assets/illustration_alignment.gif"> | <img src="doc/assets/illustration_cohesion.gif"> |
@@ -50,7 +55,7 @@ _(Image source: [Boids - Wikipedia](https://en.wikipedia.org/wiki/Boids))_
 
 ## Technical Architecture
 
-This project supports **Windows** and **Partially Linux** (Only tested on **Arch Linux**).
+This project supports **Windows** and **Linux** (Only tested on **Arch Linux**).
 
 Ensure you have a modern C++ compiler supporting C++26 (`clang++ >= 18` or `g++ >= 14`), along with **CMake 4.0+** and a build generator like **Ninja** or **Make**.
 
@@ -151,6 +156,17 @@ On Linux, SFML is built dynamically. You must install the system-level developme
    ```bash
    build/BoidsSimulator
    ```
+
+---
+
+## Known limitations
+
+- Spatial partitioning is not implemented. Neighbor detection
+  currently has $O(n²)$ time complexity.
+- The current UI only supports modifying 4 simulation parameters at runtime.
+- The way that the program renders the boids are poorly optimized. Later optimizations are scheduled.
+- The build only got built and tested at **Windows 11** and **Arch Linux**.
+- This application is at its first release, **so expect some bugs!**.
 
 ---
 
