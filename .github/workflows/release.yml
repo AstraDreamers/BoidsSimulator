@@ -73,7 +73,6 @@ jobs:
           mkdir -p release_pkg/lib
           cp build/BoidsSimulator release_pkg/
           cp LICENSE release_pkg/
-          # Copy built SFML shared libraries (.so) so the binary runs on other Linux distros
           find build/_deps -name "*.so*" -exec cp -P {} release_pkg/lib/ \;
           tar -czvf BoidsSimulator-Linux-x64.tar.gz -C release_pkg .
 
