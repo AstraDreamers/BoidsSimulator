@@ -20,6 +20,18 @@
 
 ---
 
+## Preview
+
+The following video illustrates the application's UI interface (at the newest version):
+
+[Click here to see the **preview video**](doc/assets/preview.mp4)
+
+Preview screenshot of the application's UI interface:
+
+![Preview Image](doc/assets/preview.png)
+
+---
+
 ## About This Simulation
 
 The simulation implements **Craig Reynolds' Steering Behaviors**:
