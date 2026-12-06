@@ -26,12 +26,29 @@ along with this program.  If not, see <https://www.gnu.org/licenses/>.
 namespace config::simulation {
 
     /// **************************************************
+    /// ***** Simulation Configurations ******************
+    /// **************************************************
+
+    /// @brief Velocity clamp for boids
+    /// @note The first value is minimum velocity, the second is the maximum velocity. Both of them shouldn't less than
+    /// 0, and maximum velocity cannot be smaller than minimum velocity.
+    constexpr inline std::pair<float, float> velocity_clamp{100.F, 500.F};
+
+    static_assert(velocity_clamp.first >= 0.F, "Minimum velocity cannot less than 0!");
+    static_assert(velocity_clamp.second >= 0.F, "Maximum velocity cannot less than 0!");
+    static_assert(velocity_clamp.first <= velocity_clamp.second,
+                  "Minimum velocity must be equal or less than maximum velocity!");
+
+    /// **************************************************
     /// ***** Safety Parameters **************************
     /// **************************************************
 
     /// @brief Minimum length between 2 objects to ensure safety.
-    /// @note This value should NOT become equal to ZERO (0.F), or the program will crash due to division of 0.
+    /// @note This value should NOT become equal or less than ZERO (0.F), or the program will crash due to division of
+    /// 0, or simply doesn't work as intended.
     constexpr inline float min_length{0.1F};
+
+    static_assert(min_length > 0.F, "Minimum length between 2 boids cannot equal or less than 0!");
 
     /// **************************************************
     /// ***** Main Parameters Initialization *************

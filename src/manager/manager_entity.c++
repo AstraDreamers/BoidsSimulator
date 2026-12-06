@@ -19,7 +19,6 @@ along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
 #include <SFML/Graphics/RenderWindow.hpp>
 #include <SFML/System/Vector2.hpp>
-#include <algorithm>
 #include <cmath>
 #include <cstdint>
 #include <random>
@@ -63,7 +62,7 @@ namespace manager {
     auto manager_entity::render(sf::RenderWindow &window) -> void { window.draw(render_array_); }
 
     auto manager_entity::update_acceleration() -> void {
-        const float vision_rangee{simulation_parameters_->vision_range};
+        const float vision_range{simulation_parameters_->vision_range};
         const float gain_separation{simulation_parameters_->gain_separation};
         const float gain_alignment{simulation_parameters_->gain_alignment};
         const float gain_cohesion{simulation_parameters_->gain_cohesion};
@@ -71,7 +70,9 @@ namespace manager {
         for (auto &&[acc1, vel1, pos1]: std::views::zip(array_acceleration_, array_velocity_, array_position_)) {
 
             uint32_t neighbor_count{0U};
+            uint32_t neighbor_count_push{0U};
 
+            sf::Vector2f average_push{0.F, 0.F};
             sf::Vector2f average_velocity{0.F, 0.F};
             sf::Vector2f average_position{0.F, 0.F};
 
@@ -82,14 +83,30 @@ namespace manager {
                     continue;
                 }
 
-                if (distance > vision_rangee) {
+                if (distance > vision_range) {
                     continue;
                 }
 
                 neighbor_count++;
 
+                if (distance <= vision_range) {
+                    neighbor_count_push++;
+
+                    const float        interpolation_coefficient{1.F - (distance / vision_range)};
+                    const sf::Vector2f difference{pos1.x - pos2.x, pos1.y - pos2.y};
+                    const sf::Vector2f difference_normalized{difference / distance};
+                    const sf::Vector2f interpolation{difference_normalized * vision_range * interpolation_coefficient};
+
+                    average_push += interpolation;
+                }
+
                 average_velocity += vel2;
                 average_position += pos2;
+            }
+
+            if (neighbor_count_push > 0U) {
+                average_push /= static_cast<float>(neighbor_count_push);
+                average_push -= vel1;
             }
 
             if (neighbor_count > 0U) {
@@ -100,9 +117,11 @@ namespace manager {
 
                 average_velocity -= vel1;
                 average_position -= pos1;
+                average_position -= vel1;
             }
 
-            acc1 = (gain_alignment * average_velocity) + (gain_cohesion * average_position);
+            acc1 = (gain_separation * average_push) + (gain_alignment * average_velocity) +
+                   (gain_cohesion * average_position);
         }
     }
 
@@ -112,14 +131,21 @@ namespace manager {
             vel += acc * time_dt;
         }
 
-        /// Clamp velocity
-        const float max_velocity{200.F};
+        /// Clamp velocity into min/max value
 
         for (auto &vel: array_velocity_) {
             const float length{std::hypotf(vel.x, vel.y)};
 
-            if (length > max_velocity) {
-                vel *= max_velocity / length;
+            if (length <= 0.F) {
+                continue;
+            }
+
+            if (length < config::simulation::velocity_clamp.first) {
+                vel *= config::simulation::velocity_clamp.first / length;
+            }
+
+            if (length > config::simulation::velocity_clamp.second) {
+                vel *= config::simulation::velocity_clamp.second / length;
             }
         }
 
