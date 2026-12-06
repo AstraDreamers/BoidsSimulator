@@ -22,4 +22,5 @@ along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
 inline constexpr auto program_version_major{1ULL};
 inline constexpr auto program_version_minor{0ULL};
+inline constexpr auto program_version_patch{0ULL};
 inline constexpr auto program_version_specs{"Main"};

@@ -42,7 +42,7 @@ namespace manager {
         ~manager_entity();
 
         manager_entity(const manager_entity &)                         = delete;
-        auto operator=(const manager_entity &) -> manager_entity &     = delete;
+        auto operator=(const manager_entity &) -> manager_entity     & = delete;
         manager_entity(manager_entity &&) noexcept                     = delete;
         auto operator=(manager_entity &&) noexcept -> manager_entity & = delete;
 
@@ -58,8 +58,8 @@ namespace manager {
         auto update_acceleration() -> void;
         auto update_position(float time_dt) -> void;
 
-        [[nodiscard]] static auto wrap_position(sf::Vector2f position, sf::Vector2f max_bounds) noexcept
-                -> sf::Vector2f {
+        [[nodiscard]] static auto wrap_position(sf::Vector2f position,
+                                                sf::Vector2f max_bounds) noexcept -> sf::Vector2f {
             return position - sf::Vector2f(max_bounds.x * std::floor(position.x / max_bounds.x),
                                            max_bounds.y * std::floor(position.y / max_bounds.y));
         }

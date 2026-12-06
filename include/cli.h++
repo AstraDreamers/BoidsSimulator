@@ -38,8 +38,8 @@ along with this program.  If not, see <https://www.gnu.org/licenses/>.
         if (subcommand == "version") {
             return_value = true;
 
-            std::print("\nBoidsSimulator version {}.{} {}\n\n", program_version_major, program_version_minor,
-                       program_version_specs);
+            std::print("\nBoidsSimulator version {}.{}.{} {}\n\n", program_version_major, program_version_minor,
+                       program_version_patch, program_version_specs);
 
         } else if (subcommand == "about") {
             return_value = true;

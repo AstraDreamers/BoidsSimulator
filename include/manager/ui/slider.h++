@@ -39,7 +39,7 @@ namespace ui {
         ~slider() = default;
 
         slider(const slider &)                         = delete;
-        auto operator=(const slider &) -> slider &     = delete;
+        auto operator=(const slider &) -> slider     & = delete;
         slider(slider &&) noexcept                     = default;
         auto operator=(slider &&) noexcept -> slider & = delete;
 

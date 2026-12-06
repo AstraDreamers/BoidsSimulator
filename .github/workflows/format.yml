@@ -1,0 +1,45 @@
+name: Format code
+
+on:
+  pull_request:
+    branches: [main]
+    types: [opened, synchronize, reopened]
+
+permissions:
+  contents: write
+
+jobs:
+  format:
+    # GITHUB_TOKEN cannot push changes to a fork. Keep this workflow scoped to
+    # pull requests whose source branch is in this repository.
+    if: github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check out the pull request branch
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.head_ref }}
+
+      - name: Format source and header files with the project config
+        shell: bash
+        run: |
+          mapfile -d '' files < <(git ls-files -z \
+            '*.c' '*.C' '*.cc' '*.cpp' '*.cxx' '*.c++' \
+            '*.h' '*.H' '*.hh' '*.hpp' '*.hxx' '*.h++')
+
+          if ((${#files[@]})); then
+            docker run --rm \
+              -v "$GITHUB_WORKSPACE:/workspace" \
+              -w /workspace \
+              ghcr.io/jidicula/clang-format:18 \
+              -i --style=file "${files[@]}"
+          else
+            echo "No tracked source or header files found."
+          fi
+
+      - name: Commit formatted files to the pull request branch
+        uses: stefanzweifel/git-auto-commit-action@v5
+        with:
+          branch: ${{ github.head_ref }}
+          commit_message: "style: format source and header files"
