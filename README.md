@@ -59,11 +59,11 @@ This project supports **Windows** and **Linux** (Only tested on **Arch Linux**).
 
 Ensure you have a modern C++ compiler supporting C++26 (`clang++ >= 18` or `g++ >= 14`), along with **CMake 4.0+** and a build generator like **Ninja** or **Make**.
 
-| Specification     | Value                                                                                     |
-| :---------------- | :---------------------------------------------------------------------------------------- |
-| **CMake Version** | CMake 4.0+                                                                                |
-| **C++ Standard**  | C++26                                                                                     |
-| **Linking**       | Static Linking (**Windows Only**), Dynamic Linking (**Other Platforms, including Linux**) |
+| Specification     | Value          |
+| :---------------- | :------------- |
+| **CMake Version** | CMake 4.0+     |
+| **C++ Standard**  | C++26          |
+| **Linking**       | Static Linking |
 
 ### Dependencies
 
