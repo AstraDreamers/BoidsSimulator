@@ -43,7 +43,7 @@ The simulation implements **Craig Reynolds' Steering Behaviors**:
 > [!NOTE]
 > Currently, users can modify only the following parameters through the UI sliders: **separation gain**, **alignment gain**, **cohesion gain**, and **vision range**.
 >
-> There are more hardcoded configurations available at the [**configuration folder**](include/config), which contains 4 seperate files that hold configurations for **simulation**, **system**, **theme** and **ui** respectively. If you want to modify them, just edit directly to the configuration header files and rebuild the program. The release build contains default configuration.
+> There are more hardcoded configurations available at the [**configuration folder**](include/config), which contains 4 separate files that hold configurations for **simulation**, **system**, **theme** and **ui** respectively. If you want to modify them, just edit directly to the configuration header files and rebuild the program. The release build contains default configuration.
 
 | Separation                                         | Alignment                                         | Cohesion                                         |
 | -------------------------------------------------- | ------------------------------------------------- | ------------------------------------------------ |
