@@ -99,6 +99,11 @@ target_include_directories(${PROJECT_NAME} PRIVATE
 # Compile & Linking Options
 # -------------------------
 
+if(CMAKE_BUILD_TYPE STREQUAL "Debug" AND CMAKE_CXX_COMPILER_ID MATCHES "Clang|GNU")
+  target_compile_options(BoidsSimulator PRIVATE -Wall -Wextra -Wconversion -fsanitize=address,undefined)
+  target_link_options(BoidsSimulator PRIVATE -fsanitize=address,undefined)
+endif()
+
 if(MSVC)
     target_compile_options(${PROJECT_NAME} PRIVATE
         /W4

@@ -39,6 +39,7 @@
     "softprops",
     "sqrtf",
     "stdc",
+    "STREQUAL",
     "tlog",
     "ucrt",
     "Wextra"
