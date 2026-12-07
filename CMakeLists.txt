@@ -18,6 +18,7 @@ cmake_minimum_required(VERSION 4.0)
 
 project(BoidsSimulator LANGUAGES CXX VERSION 1.0)
 
+
 # -----------------
 # Set C++26 Feature
 # -----------------
@@ -43,6 +44,7 @@ set(MBEDTLS_THREADING_C ON CACHE BOOL "" FORCE)
 set(MBEDTLS_THREADING_PTHREAD ON CACHE BOOL "" FORCE)
 set(SFML_BUILD_NETWORK OFF CACHE BOOL "" FORCE)
 set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
+
 
 # ---------------------------
 # External Projects Importing
@@ -95,13 +97,31 @@ target_include_directories(${PROJECT_NAME} PRIVATE
 	include/
 )
 
+
 # -------------------------
 # Compile & Linking Options
 # -------------------------
 
 if(CMAKE_BUILD_TYPE STREQUAL "Debug" AND CMAKE_CXX_COMPILER_ID MATCHES "Clang|GNU")
-  target_compile_options(BoidsSimulator PRIVATE -Wall -Wextra -Wconversion -fsanitize=address,undefined)
-  target_link_options(BoidsSimulator PRIVATE -fsanitize=address,undefined)
+  	target_compile_options(BoidsSimulator PRIVATE 
+		-Wall 
+		-Wextra
+		-Wshadow
+		-Wconversion 
+		-fsanitize=address,undefined
+		-Wsign-conversion
+		-Wnull-dereference
+		-Wdouble-promotion
+		-Wformat=2
+		-Wimplicit-fallthrough
+		-Wnon-virtual-dtor
+		-Wold-style-cast
+		-Woverloaded-virtual
+	)
+  	
+	target_link_options(BoidsSimulator PRIVATE 
+		-fsanitize=address,undefined
+	)
 endif()
 
 if(MSVC)
